@@ -1,3 +1,4 @@
 .env
 quality/gx/uncommitted/
 logs/
+data/
