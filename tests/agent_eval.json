@@ -1,0 +1,12 @@
+[
+  {"id": "q01", "question": "จำนวน record และผู้ป่วยทั้งหมด และผู้ป่วยที่มีมากกว่า 1 record มีกี่คน", "sql_file": "sql/week2/q01.sql", "expected": {"total_records": 21799, "total_patients": 18869, "repeat_patients": 2111}},
+  {"id": "q02", "question": "สัดส่วนเพศและอายุเฉลี่ย (อายุ 300 หมายถึงมากกว่า 89 ปี ต้องจัดการ)", "sql_file": "sql/week2/q02.sql", "expected": {"male_records": 11354, "male_pct": 52.08, "male_avg_age": 58.76, "female_records": 10445, "female_pct": 47.92, "female_avg_age": 60.40}},
+  {"id": "q03", "question": "จำนวน record ต่อ superclass และร้อยละของทั้งหมด", "sql_file": "sql/week2/q03.sql", "expected": {"NORM": 9438, "STTC": 5078, "CD": 4891, "MI": 4134, "HYP": 2258}},
+  {"id": "q04", "question": "สัดส่วน MI แยกตามเพศและช่วงอายุ (<50, 50-69, 70+)", "sql_file": "sql/week2/q04.sql", "expected": {"female_under_50_mi_pct": 2.92, "female_50_69_mi_pct": 13.30, "female_70_plus_mi_pct": 23.96, "male_under_50_mi_pct": 9.78, "male_50_69_mi_pct": 25.21, "male_70_plus_mi_pct": 30.47}},
+  {"id": "q05", "question": "record ที่มีมากกว่า 1 superclass มีกี่ record และคู่ที่พบบ่อยที่สุดคือคู่ไหน", "sql_file": "sql/week2/q05.sql", "expected": {"total_multi_superclass_records": 4390, "top_pair": ["CD", "MI"], "top_pair_count": 1406}},
+  {"id": "q06", "question": "ผู้ป่วยที่เคย NORM แล้ว record ถัดมาเป็น MI มีกี่คน", "sql_file": "sql/week2/q06.sql", "expected": {"patients_norm_to_mi": 31}},
+  {"id": "q07", "question": "จำนวน record ต่อปีที่บันทึก (1989-1996) และปีไหนมากที่สุด", "sql_file": "sql/week2/q07.sql", "expected": {"top_year": 1992, "top_year_records": 2027}},
+  {"id": "q08", "question": "แต่ละ strat_fold มีกี่ record และมีผู้ป่วยซ้ำข้าม fold หรือไม่", "sql_file": "sql/week2/q08.sql", "expected": {"num_folds": 10, "patients_across_multiple_folds": 0}},
+  {"id": "q09", "question": "10 รหัส SCP ที่พบบ่อยที่สุดพร้อมคำอธิบาย", "sql_file": "sql/week2/q09.sql", "expected": {"top_1_code": "SR", "top_1_count": 16748, "top_2_code": "NORM", "top_2_count": 9514}},
+  {"id": "q10", "question": "อายุเฉลี่ยของผู้ป่วย MI เทียบกับ NORM ต่างกันกี่ปี", "sql_file": "sql/week2/q10.sql", "expected": {"avg_age_mi": 66.74, "avg_age_norm": 51.98, "age_diff_years": 14.76}}
+]
