@@ -1,0 +1,11 @@
+{
+  "n_records": 21799,
+  "n_patients": 18869,
+  "top_5_scp_codes": {
+    "SR": 16748,
+    "NORM": 9514,
+    "ABQRS": 3327,
+    "IMI": 2676,
+    "ASMI": 2357
+  }
+}
