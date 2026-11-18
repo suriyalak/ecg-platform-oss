@@ -1,0 +1,13 @@
+# Setup Checklist (Week 1)
+- [x] `wsl -l -v` แสดง Ubuntu-24.04 VERSION 2 และ `free -g` ใน Ubuntu แสดง ~9 GB
+- [x] `docker run hello-world` ผ่านจาก Ubuntu และ `docker compose version` เป็น v2
+- [x] `gh auth status` ผ่าน · `git config core.autocrlf` = input ทั้ง Windows และ Ubuntu
+- [x] `.venv` มี Python 3.12 และ import ทุกไลบรารีในหัวข้อ 6.5 ได้
+- [x] VS Code เปิดโฟลเดอร์ผ่าน WSL · terminal เป็น bash และเห็น (.venv) · notebook เลือก kernel .venv ได้
+- [x] `psql -c '\dn'` เห็น 6 schemas · DBeaver เชื่อมต่อได้ทั้ง ecg และ agent_ro
+- [x] MinIO console เห็น 3 buckets · Airflow UI เปิดได้ · MLflow UI มี experiment smoke
+- [x] Metabase สร้าง admin และเชื่อม ecg ด้วย metabase_ro · Grafana datasource test ผ่าน
+- [] `ollama ps` = 100% GPU · tool calling test (11.4) คืน tool_calls
+- [x] `adk web` ถามแล้วเห็น functionCall count_ecg_records
+- [x] `make doctor` ขึ้น “ทุกอย่างพร้อม” โดยเปิด profile core + agent
+- [x] `docker stats` รวม < 6.5 GB เมื่อเปิด core + orchestration + ml

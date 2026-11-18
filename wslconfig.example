@@ -1,0 +1,12 @@
+# Save as C:\Users\<username>\.wslconfig  (no extension), then run `wsl --shutdown` in PowerShell.
+# Laptop: 16 GB RAM (13.9 usable), 8 cores, GTX 1650 4 GB.
+# Leaves ~4 GB for Windows + Ollama + VS Code + browser.
+[wsl2]
+memory=9GB
+processors=6
+swap=6GB
+localhostForwarding=true
+
+[experimental]
+autoMemoryReclaim=gradual
+sparseVhd=true

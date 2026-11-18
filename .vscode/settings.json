@@ -1,0 +1,16 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+  "python.terminal.activateEnvironment": true,
+  "[python]": { "editor.defaultFormatter": "charliermarsh.ruff", "editor.formatOnSave": true,
+                 "editor.codeActionsOnSave": { "source.organizeImports": "explicit" } },
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+  "jupyter.notebookFileRoot": "${workspaceFolder}",
+  "sqltools.connections": [{
+    "name": "ecg (dev)", "driver": "PostgreSQL", "server": "localhost", "port": 5432,
+    "database": "ecg", "username": "ecg", "askForPassword": true
+  }],
+  "dbt.dbtPythonPathOverride": "${workspaceFolder}/.venv/bin/python",
+  "python.terminal.useEnvFile": true
+}

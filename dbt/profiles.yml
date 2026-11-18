@@ -1,0 +1,21 @@
+ecg:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      port: 5432
+      user: dbt_rw
+      password: "{{ env_var('DBT_PASSWORD', 'dbt_rw_dev') }}"
+      dbname: ecg
+      schema: staging          # dbt สร้าง marts ด้วย custom schema macro
+      threads: 4
+    ci:
+      type: postgres
+      host: localhost
+      port: 5432
+      user: ecg
+      password: "{{ env_var('PG_PASSWORD', 'ecg') }}"
+      dbname: ecg
+      schema: ci_staging
+      threads: 4

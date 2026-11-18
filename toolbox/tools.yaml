@@ -1,0 +1,126 @@
+# MCP Toolbox for Databases — PostgreSQL, read-only role (guardrail at the database level)
+# run: ./toolbox --config tools.yaml      (or: npx @toolbox-sdk/server --config tools.yaml)
+sources:
+  ecg-pg:
+    kind: postgres
+    host: postgres                      # เปลี่ยนเป็น postgres เพื่อให้ Docker container คุยกันได้
+    port: 5432
+    database: ecg
+    user: agent_ro
+    password: ${AGENT_RO_PASSWORD}      # ดึงรหัสผ่านจากไฟล์ .env
+
+tools:
+  count_ecg_records:
+    kind: postgres-sql
+    source: ecg-pg
+    description: นับจำนวน ECG record ทั้งหมดใน warehouse ใช้เมื่อถามว่ามีข้อมูลกี่รายการ
+    statement: SELECT count(*) AS n_records FROM raw.ptbxl_metadata;
+
+  patients_with_mi:
+    kind: postgres-sql
+    source: ecg-pg
+    description: Count distinct patients with MI at or above a minimum age.
+    parameters:
+      - name: min_age
+        type: integer
+        description: Minimum patient age in years
+    statement: |
+      SELECT COUNT(DISTINCT patient_hash) AS patients,
+             ROUND(AVG(heart_rate_bpm)::numeric, 1) AS avg_hr
+      FROM marts.mart_patient_risk
+      WHERE has_mi AND age >= $1;
+
+  abnormal_hr_last_days:
+    kind: postgres-sql
+    source: ecg-pg
+    description: Streaming windows in the last N days where average heart rate was below 40 or above 120.
+    parameters:
+      - name: days
+        type: integer
+        description: Look-back window in days
+    statement: |
+      SELECT window_start, device_id, ROUND(avg_hr::numeric, 1) AS avg_hr
+      FROM stream.hr_windows
+      WHERE window_start >= now() - ($1 || ' days')::interval
+        AND (avg_hr < 40 OR avg_hr > 120)
+      ORDER BY window_start DESC
+      LIMIT 50;
+
+  mi_rate_by_age_band:
+    kind: postgres-sql
+    source: ecg-pg
+    description: Share of records with MI by sex and age band.
+    statement: |
+      SELECT sex,
+             CASE WHEN age < 50 THEN '<50' WHEN age < 70 THEN '50-69' ELSE '70+' END AS age_band,
+             COUNT(*) AS records,
+             ROUND(100.0 * AVG(has_mi::int), 1) AS mi_pct
+      FROM marts.mart_patient_risk
+      GROUP BY 1, 2
+      ORDER BY 1, 2;
+
+toolsets:
+  ecg_toolset:
+    - count_ecg_records
+    - patients_with_mi
+    - abnormal_hr_last_days
+    - mi_rate_by_age_band
+
+# sources:
+#   ecg-pg:
+#     kind: postgres
+#     host: 127.0.0.1
+#     port: 5432
+#     database: ecg
+#     user: agent_ro
+#     password: agent_ro
+
+# tools:
+#   patients_with_mi:
+#     kind: postgres-sql
+#     source: ecg-pg
+#     description: Count distinct patients with MI at or above a minimum age.
+#     parameters:
+#       - name: min_age
+#         type: integer
+#         description: Minimum patient age in years
+#     statement: |
+#       SELECT COUNT(DISTINCT patient_hash) AS patients,
+#              ROUND(AVG(heart_rate_bpm)::numeric, 1) AS avg_hr
+#       FROM marts.mart_patient_risk
+#       WHERE has_mi AND age >= $1;
+
+#   abnormal_hr_last_days:
+#     kind: postgres-sql
+#     source: ecg-pg
+#     description: Streaming windows in the last N days where average heart rate was below 40 or above 120.
+#     parameters:
+#       - name: days
+#         type: integer
+#         description: Look-back window in days
+#     statement: |
+#       SELECT window_start, device_id, ROUND(avg_hr::numeric, 1) AS avg_hr
+#       FROM stream.hr_windows
+#       WHERE window_start >= now() - ($1 || ' days')::interval
+#         AND (avg_hr < 40 OR avg_hr > 120)
+#       ORDER BY window_start DESC
+#       LIMIT 50;
+
+#   mi_rate_by_age_band:
+#     kind: postgres-sql
+#     source: ecg-pg
+#     description: Share of records with MI by sex and age band.
+#     statement: |
+#       SELECT sex,
+#              CASE WHEN age < 50 THEN '<50' WHEN age < 70 THEN '50-69' ELSE '70+' END AS age_band,
+#              COUNT(*) AS records,
+#              ROUND(100.0 * AVG(has_mi::int), 1) AS mi_pct
+#       FROM marts.mart_patient_risk
+#       GROUP BY 1, 2
+#       ORDER BY 1, 2;
+
+# toolsets:
+#   ecg_toolset:
+#     - patients_with_mi
+#     - abnormal_hr_last_days
+#     - mi_rate_by_age_band

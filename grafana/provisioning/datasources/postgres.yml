@@ -1,0 +1,16 @@
+apiVersion: 1
+datasources:
+  - name: ecg-postgres
+    type: grafana-postgresql-datasource
+    uid: ecgpg
+    url: postgres:5432
+    user: metabase_ro
+    secureJsonData:
+      password: ${METABASE_RO_PASSWORD}
+    jsonData:
+      database: ecg
+      sslmode: disable
+      postgresVersion: 1600
+      timescaledb: false
+    isDefault: true
+    editable: true
