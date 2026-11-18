@@ -2,3 +2,4 @@
 quality/gx/uncommitted/
 logs/
 data/
+__pycache__/
