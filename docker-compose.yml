@@ -144,6 +144,22 @@ services:
     ports: ["5055:5000"]
     mem_limit: 256m
 
+  # ───────────── jobs: batch ECG feature loader ─────────────
+  loader:
+    build: ./loader
+    profiles: ["jobs"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      minio: { condition: service_started }
+    environment:
+      PG_DSN: postgresql://${PG_USER:-ecg}:${PG_PASSWORD:-ecg}@postgres:5432/${PG_DB:-ecg}
+      S3_ENDPOINT: http://minio:9000
+      MINIO_USER: ${MINIO_USER:-minio}
+      MINIO_PASSWORD: ${MINIO_PASSWORD:-minio12345}
+      WORKERS: "6"
+    mem_limit: 2048m
+    logging: *default-logging
+
 volumes:
   pgdata:
   miniodata:
