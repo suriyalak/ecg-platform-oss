@@ -1,9 +1,8 @@
-name: 'ecg'
+name: 'ecg_dbt'
 version: '1.0.0'
 config-version: 2
 
-# โครงสร้างโฟลเดอร์สำหรับโปรเจกต์ dbt
-profile: 'ecg'
+profile: 'ecg_dbt'
 
 model-paths: ["models"]
 analysis-paths: ["analyses"]
@@ -12,15 +11,15 @@ seed-paths: ["seeds"]
 macro-paths: ["macros"]
 snapshot-paths: ["snapshots"]
 
-target-path: "target"
 clean-targets:
   - "target"
   - "dbt_packages"
 
 models:
-  ecg:
-    # ตั้งค่า schema หรือ config ของ models ที่นี่
+  ecg_dbt:
     staging:
       +schema: staging
+      +materialized: view
     marts:
       +schema: marts
+      +materialized: table

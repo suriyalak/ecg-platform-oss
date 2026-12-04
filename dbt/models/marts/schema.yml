@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: dim_patient
+    description: "Patient dimension table keyed by salted MD5 patient_hash (no raw patient_id)"
+    columns:
+      - name: patient_hash
+        tests: [unique, not_null]
+      - name: n_records
+        tests: [not_null]
+
+  - name: mart_patient_risk
+    description: "De-identified ECG risk mart combining waveform features, demographics, and diagnostic flags"
+    columns:
+      - name: ecg_id
+        tests: [unique, not_null]
+      - name: patient_hash
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_patient')
+                field: patient_hash
+      - name: age_band
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['<50', '50-69', '70+']

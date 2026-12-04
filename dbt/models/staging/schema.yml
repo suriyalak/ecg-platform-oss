@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_ecg_records
+    description: "Cleaned ECG metadata joined with extracted waveform features"
+    columns:
+      - name: ecg_id
+        tests: [unique, not_null]
+      - name: patient_hash
+        tests: [not_null]
+      - name: sex
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['M', 'F']
+      - name: heart_rate_bpm
+        tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 30
+                max_value: 220
+              config:
+                severity: warn
+
+  - name: stg_ecg_labels
+    description: "One-row-per-ECG diagnostic superclass flags"
+    columns:
+      - name: ecg_id
+        tests: [unique, not_null]
