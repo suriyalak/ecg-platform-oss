@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: ptbxl_metadata
+        columns:
+          - name: ecg_id
+            tests: [unique, not_null]
+      - name: ptbxl_labels
+      - name: ecg_features
+        columns:
+          - name: ecg_id
+            tests: [unique, not_null]
